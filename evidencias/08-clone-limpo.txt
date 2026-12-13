@@ -1,0 +1,112 @@
+Teste do clone limpo — 13/12/2026 17:22 — pasta nova C:\temp\conferencia-ao1\conferencia
+$ git clone https://github.com/utfpr-cedagi/D4-AO1-stack.git conferencia
+  commit: 2204700 Item 3: infra/README.md com o guia e a explicação escrita
+
+$ cp infra/.env.example infra/.env
+  (preenchidas só as variáveis da tabela do infra/README.md, com valores novos)
+
+$ docker compose -f infra/docker-compose.yml up --wait --build
+ Container d4-stack-api-1 Healthy 
+ Container d4-stack-automacao-1 Healthy 
+ Container d4-stack-banco-1 Healthy 
+ Container d4-stack-modelo-1 Healthy 
+ Container d4-stack-objetos-1 Healthy 
+ Container d4-stack-rastros-1 Healthy 
+ Image d4-stack-api Built 
+  codigo: 0  duracao: 111s
+
+$ docker compose -f infra/docker-compose.yml exec api python scripts/verifica_stack.py
+Verificação do stack de referência
+perfil detectado: completo
+--------------------------------------------------------------
+[  1] ok       banco responde ✅ — SELECT 1 ok (banco:5432/projeto)
+[  2] ok       extensão de vetores instalada ✅ — extensão vector presente
+[  3] ok       tabela de documentos existe ✅ — public.documentos — colunas do slide 36
+[  4] ok       bucket responde, cinco prefixos ✅ — projeto/ com brutos/processados/indices/modelos/avaliacao
+[  5] aviso    modelo responde ➖ — serviço no ar, NENHUM modelo baixado — ausente, não falha
+            o que fazer: para baixar, da raiz do projeto: `docker compose -f infra/docker-compose.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M` (tarefa do intervalo, D4-E3 slide 24)
+[  6] ok       automação responde ✅ — http://automacao:5678/healthz
+[  7] ok       destino de rastros responde ✅ — http://rastros:6006 (coletor local)
+[  8] ok       API responde na rota de saúde ✅ — http://localhost:8000/health → {'api': 'ok', 'banco': 'ok', 'objetos': 'ok', 'automacao': 'ok', 'rastros': 'ok'}
+[  9] ok       rota de saúde acusa dependência caída ✅ — rota e sondas diretas concordam
+--------------------------------------------------------------
+✅ stack de pé, todas as verificações passam
+  codigo: 0
+
+$ curl http://localhost:8000/health
+{"pronto":true,"detalhe":{"api":"ok","banco":"ok","objetos":"ok","automacao":"ok","rastros":"ok"}}
+$ cd busca
+$ pip install "psycopg[binary]==3.2.4"   (num ambiente Python novo, vazio)
+
+  codigo: 0
+$ export BANCO_URL=postgresql://postgres:<a senha>@localhost:5432/projeto
+$ python rodar-sql.py carregar.sql
+  50                   
+✅ arquivo executado até o fim
+$ python rodar-sql.py consulta-os022.sql
+      caminho   : brutos/os-017.txt
+      distancia : 0.340
+      caminho   : brutos/os-004.txt
+      distancia : 0.413
+      caminho   : brutos/os-027.txt
+      distancia : 0.465
+      caminho   : brutos/os-047.txt
+      distancia : 0.472
+      caminho   : brutos/os-014.txt
+      distancia : 0.472
+      caminho   : brutos/os-017.txt
+      distancia : 0.340
+      caminho   : brutos/os-027.txt
+      distancia : 0.465
+      caminho   : brutos/os-047.txt
+      distancia : 0.472
+      caminho   : brutos/os-049.txt
+      distancia : 0.489
+      caminho   : brutos/os-018.txt
+      distancia : 0.500
+✅ arquivo executado até o fim
+$ python rodar-sql.py posicao-esperados.sql
+  12      | brutos/os-040.txt | 0.516    
+  22      | brutos/os-037.txt | 0.571    
+  43      | brutos/os-029.txt | 0.644    
+✅ arquivo executado até o fim
+
+$ git clone … forma   (segundo clone, sem .env, só para conferir a forma)
+$ python conferir-ao1.py forma
+Conferência da Atividade Orientada 1
+C:\temp\conferencia-ao1\forma
+
+✅ O arquivo de orquestração existe
+      infra/docker-compose.yml
+✅ Banco com busca vetorial
+      imagem com `pgvector`
+✅ Armazenamento de objetos
+✅ A aplicação do seu projeto, construída aqui
+✅ Verificação de saúde nos serviços
+      6 encontradas
+✅ Volume nomeado, e não pasta da máquina
+✅ O arquivo de imagem existe
+      Dockerfile
+✅ Construção em dois estágios
+      2 instrução(ões) FROM
+✅ `.dockerignore` ao lado
+✅ O guia de infraestrutura existe
+      infra/README.md, 15749 caracteres
+✅ O guia traz comandos
+      8 bloco(s) de comando
+✅ O verificador de stack existe
+      scripts/verifica_stack.py
+✅ O exemplo de variáveis existe
+      infra/.env.example
+✅ O exemplo não carrega segredo nenhum
+✅ O `.env` NÃO está no repositório
+✅ Nenhum caminho absoluto da sua máquina
+➖ A busca por similaridade, demonstrada
+      nada localizado pelo nome
+      o que fazer: este programa não julga o item 5 — ele precisa de banco de pé e de domínio seu. Deixe no guia o comando que gera os 50 trechos e recupera os 5 vizinhos, para o professor rodar
+
+✅ a forma da entrega está completa.
+➖ 1 item(ns) que este programa não decide — leia o que fazer em cada um.
+
+Isto conferiu a FORMA da entrega. Que o stack suba e responda é o seu `verifica_stack.py` que diz, com os serviços de pé.
+  codigo: 0

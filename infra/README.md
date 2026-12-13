@@ -333,4 +333,14 @@ Com o filtro `criado_em >= '2026-01-01'` na mesma consulta, a os-004 e a os-014
 O critério de aceite foi executado como procedimento: clone numa pasta nova,
 `.env` criado a partir do `.env.example`, `up --wait`, verificador de dentro do
 conjunto, e o `conferir-ao1.py` do pacote sobre o clone. O resultado está em
-`evidencias/08-clone-limpo.txt`.
+`evidencias/08-clone-limpo.txt`:
+
+- clone do GitHub numa pasta nova, `.env` preenchido só com a tabela do passo 1
+  (valores novos, volumes zerados): `up --wait --build` com os seis serviços
+  `healthy` em **111 s**, código 0;
+- verificador de dentro do conjunto: 8 ✅, 1 ➖ (modelo), código 0;
+- item 5 num ambiente Python novo, só com `psycopg`: 50 documentos carregados
+  e os mesmos 5 vizinhos, com as mesmas distâncias;
+- `conferir-ao1.py` num segundo clone, sem `.env`: "a forma da entrega está
+  completa", código 0. O único ➖ é o item 5, que o programa declara não julgar
+  ("precisa de banco de pé e de domínio seu") — os comandos estão no passo 5.
