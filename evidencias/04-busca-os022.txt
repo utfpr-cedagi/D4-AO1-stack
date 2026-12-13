@@ -1,0 +1,81 @@
+$ python rodar-sql.py carregar.sql
+Downloading psycopg-binary (2.6MiB)
+ Downloaded psycopg-binary
+Installed 4 packages in 985ms
+arquivo : C:\temp\UTFPR\D4-AO1-stack\busca\carregar.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 7
+--------------------------------------------------------------
+[1/7] CREATE TEMP TABLE trechos_carregados (
+  ✅ CREATE TABLE
+[2/7] CREATE TEMP TABLE vetores_carregados (
+  ✅ CREATE TABLE
+[3/7] \copy trechos_carregados FROM 'oficina-trechos.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-trechos.csv → trechos_carregados
+[4/7] \copy vetores_carregados FROM 'oficina-vetores.csv' WITH (FORMAT csv, …
+  ✅ 50 linha(s) de oficina-vetores.csv → vetores_carregados
+[5/7] DELETE FROM documentos WHERE caminho IN (SELECT caminho FROM trechos_c…
+  ✅ DELETE 0
+[6/7] INSERT INTO documentos (caminho, trecho, criado_em, vetor)
+  ✅ INSERT 0 50
+[7/7] SELECT count(*) AS documentos_carregados FROM documentos
+  documentos_carregados
+  ---------------------
+  50                   
+  (1 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim
+
+$ python rodar-sql.py consulta-os022.sql
+arquivo : C:\temp\UTFPR\D4-AO1-stack\busca\consulta-os022.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 3
+--------------------------------------------------------------
+[1/3] CREATE INDEX IF NOT EXISTS documentos_vetor_hnsw
+  ✅ CREATE INDEX
+[2/3] SELECT caminho,
+  — linha 1
+      caminho   : brutos/os-017.txt
+      trecho    : Vidro elétrico do passageiro desce mas não sobe. Motor do mecanismo com sintoma clássico de escovas.
+      distancia : 0.340
+  — linha 2
+      caminho   : brutos/os-004.txt
+      trecho    : Dificuldade de partida a frio; motor exige várias tentativas pela manhã antes de entrar em funcionamento.
+      distancia : 0.413
+  — linha 3
+      caminho   : brutos/os-027.txt
+      trecho    : Luz de freio permanentemente acesa mesmo sem acionar o pedal. Interruptor do pedal com contato colado.
+      distancia : 0.465
+  — linha 4
+      caminho   : brutos/os-047.txt
+      trecho    : Cliente relata cheiro forte de combustível com motor ligado. Mangueira de retorno com fissura no engate.
+      distancia : 0.472
+  — linha 5
+      caminho   : brutos/os-014.txt
+      trecho    : Escape com barulho alto próximo ao motor. Coletores com trinca aparente solda provisória antiga.
+      distancia : 0.472
+  (5 linha(s))
+[3/3] SELECT caminho,
+  — linha 1
+      caminho   : brutos/os-017.txt
+      trecho    : Vidro elétrico do passageiro desce mas não sobe. Motor do mecanismo com sintoma clássico de escovas.
+      distancia : 0.340
+  — linha 2
+      caminho   : brutos/os-027.txt
+      trecho    : Luz de freio permanentemente acesa mesmo sem acionar o pedal. Interruptor do pedal com contato colado.
+      distancia : 0.465
+  — linha 3
+      caminho   : brutos/os-047.txt
+      trecho    : Cliente relata cheiro forte de combustível com motor ligado. Mangueira de retorno com fissura no engate.
+      distancia : 0.472
+  — linha 4
+      caminho   : brutos/os-049.txt
+      trecho    : Sistema start-stop desativado sozinho no inverno. Bateria de apoio com capacidade abaixo do nominal.
+      distancia : 0.489
+  — linha 5
+      caminho   : brutos/os-018.txt
+      trecho    : Cheiro de queimado no habitáculo após trajeto urbano longo. Inspeção de sistema elétrico e catalisador.
+      distancia : 0.500
+  (5 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim

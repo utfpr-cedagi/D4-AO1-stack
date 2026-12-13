@@ -1,0 +1,16 @@
+Verificação do stack de referência
+perfil detectado: completo
+--------------------------------------------------------------
+[  1] ok       banco responde ✅ — SELECT 1 ok (banco:5432/projeto)
+[  2] ok       extensão de vetores instalada ✅ — extensão vector presente
+[  3] ok       tabela de documentos existe ✅ — public.documentos — colunas do slide 36
+[  4] ok       bucket responde, cinco prefixos ✅ — projeto/ com brutos/processados/indices/modelos/avaliacao
+[  5] aviso    modelo responde ➖ — serviço no ar, NENHUM modelo baixado — ausente, não falha
+            o que fazer: para baixar, da raiz do projeto: `docker compose -f infra/docker-compose.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M` (tarefa do intervalo, D4-E3 slide 24)
+[  6] ok       automação responde ✅ — http://automacao:5678/healthz
+[  7] ok       destino de rastros responde ✅ — http://rastros:6006 (coletor local)
+[  8] ok       API responde na rota de saúde ✅ — http://localhost:8000/health → {'api': 'ok', 'banco': 'ok', 'objetos': 'ok', 'automacao': 'ok', 'rastros': 'ok'}
+[  9] ok       rota de saúde acusa dependência caída ✅ — rota e sondas diretas concordam
+--------------------------------------------------------------
+✅ stack de pé, todas as verificações passam
+codigo: 0

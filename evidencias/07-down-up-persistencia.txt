@@ -1,0 +1,36 @@
+$ docker compose -f infra/docker-compose.yml down
+ Container d4-stack-api-1 Stopping 
+ Container d4-stack-api-1 Stopped 
+ Container d4-stack-api-1 Removed 
+ Container d4-stack-rastros-1 Stopping 
+ Container d4-stack-banco-1 Stopping 
+ Container d4-stack-modelo-1 Stopping 
+ Container d4-stack-objetos-1 Stopping 
+ Container d4-stack-automacao-1 Stopping 
+ Container d4-stack-objetos-1 Stopped 
+ Container d4-stack-objetos-1 Removed 
+ Container d4-stack-modelo-1 Stopped 
+ Container d4-stack-modelo-1 Removed 
+ Container d4-stack-banco-1 Stopped 
+ Container d4-stack-banco-1 Removed 
+ Container d4-stack-automacao-1 Stopped 
+ Container d4-stack-rastros-1 Stopped 
+ Container d4-stack-automacao-1 Removed 
+ Container d4-stack-rastros-1 Removed 
+ Network d4-stack_default Removed 
+
+$ docker compose -f infra/docker-compose.yml up --wait   (a quente: imagens já baixadas)
+ Container d4-stack-api-1 Healthy 
+ Container d4-stack-automacao-1 Healthy 
+ Container d4-stack-banco-1 Healthy 
+ Container d4-stack-modelo-1 Healthy 
+ Container d4-stack-objetos-1 Healthy 
+ Container d4-stack-rastros-1 Healthy 
+codigo: 0  duracao: 60s
+
+$ docker compose exec banco psql -U postgres -d projeto -c "SELECT count(*) FROM documentos"
+ documentos 
+------------
+         50
+(1 row)
+

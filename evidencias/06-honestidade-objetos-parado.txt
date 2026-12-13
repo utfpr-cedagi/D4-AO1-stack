@@ -1,0 +1,40 @@
+$ docker compose -f infra/docker-compose.yml stop objetos
+ Container d4-stack-objetos-1 Stopping 
+ Container d4-stack-objetos-1 Stopped 
+
+$ curl http://localhost:8000/health
+{"pronto":false,"detalhe":{"api":"ok","banco":"ok","objetos":"falhou","automacao":"ok","rastros":"ok"}}
+HTTP 200
+
+$ docker compose -f infra/docker-compose.yml exec api python scripts/verifica_stack.py
+Verificação do stack de referência
+perfil detectado: completo
+--------------------------------------------------------------
+[  1] ok       banco responde ✅ — SELECT 1 ok (banco:5432/projeto)
+[  2] ok       extensão de vetores instalada ✅ — extensão vector presente
+[  3] ok       tabela de documentos existe ✅ — public.documentos — colunas do slide 36
+[  4] crítico  bucket responde, cinco prefixos ❌ — Could not connect to the endpoint URL: "http://objetos:9000/projeto"
+            o que fazer: confira OBJETOS_URL, OBJETOS_ACCESS_KEY e OBJETOS_SECRET_KEY no .env
+[  5] aviso    modelo responde ➖ — serviço no ar, NENHUM modelo baixado — ausente, não falha
+            o que fazer: para baixar, da raiz do projeto: `docker compose -f infra/docker-compose.yml exec modelo ollama pull qwen2.5:3b-instruct-q4_K_M` (tarefa do intervalo, D4-E3 slide 24)
+[  6] ok       automação responde ✅ — http://automacao:5678/healthz
+[  7] ok       destino de rastros responde ✅ — http://rastros:6006 (coletor local)
+[  8] crítico  API responde na rota de saúde ❌ — timed out
+            o que fazer: suba a API (`… up --build`) e confira a porta em API_PORT
+[  9] crítico  rota de saúde acusa dependência caída ❌ — não conferido — a rota de saúde não respondeu
+--------------------------------------------------------------
+❌ há falhas acima
+codigo: 1
+
+$ docker compose -f infra/docker-compose.yml start objetos
+ Container d4-stack-objetos-1 Starting 
+ Container d4-stack-objetos-1 Started 
+$ docker compose stop objetos  (de novo, só para medir o tempo da rota de saúde)
+ Container d4-stack-objetos-1 Stopped 
+$ curl -w tempo http://localhost:8000/health
+HTTP 200 em 25.907526s
+ Container d4-stack-objetos-1 Started 
+objetos healthy de novo apos 6s
+$ curl -w tempo http://localhost:8000/health (objetos de volta)
+{"pronto":true,"detalhe":{"api":"ok","banco":"ok","objetos":"ok","automacao":"ok","rastros":"ok"}}
+HTTP 200 em 0.265975s

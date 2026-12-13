@@ -1,0 +1,14 @@
+$ python rodar-sql.py posicao-esperados.sql
+arquivo : C:\temp\UTFPR\D4-AO1-stack\busca\posicao-esperados.sql
+banco   : postgresql://postgres:***@localhost:5432/projeto   (da variável de ambiente BANCO_URL)
+comandos: 1
+--------------------------------------------------------------
+[1/1] WITH ref AS (SELECT vetor FROM documentos WHERE caminho = 'brutos/os-0…
+  posicao | caminho           | distancia
+  --------+-------------------+----------
+  12      | brutos/os-040.txt | 0.516    
+  22      | brutos/os-037.txt | 0.571    
+  43      | brutos/os-029.txt | 0.644    
+  (3 linha(s))
+--------------------------------------------------------------
+✅ arquivo executado até o fim
